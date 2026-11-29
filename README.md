@@ -19,6 +19,7 @@ I build AI systems and the engineering that keeps them correct: agent pipelines,
 ### Open source
 
 <!-- oss starts -->
+- **In review** · [fix(pptx): map Symbol font characters to Unicode](https://github.com/docling-project/docling/pull/5655) in `docling-project/docling`
 - **In review** · [Keep assistant messages in Strands chat span inputs](https://github.com/mlflow/mlflow/pull/28222) in `mlflow/mlflow`
 - **In review** · [Trace `Model.generate` in smolagents autolog](https://github.com/mlflow/mlflow/pull/28217) in `mlflow/mlflow`
 - **In review** · [fix(jats): keep the content after a reference list or subsection out of it](https://github.com/docling-project/docling/pull/5642) in `docling-project/docling`
@@ -26,7 +27,6 @@ I build AI systems and the engineering that keeps them correct: agent pipelines,
 - **In review** · [fix(workflow): take unowned work in start_work after its assignment lease ran out](https://github.com/Get-Concord-AI/concord-mcp/pull/430) in `Get-Concord-AI/concord-mcp`
 - **In review** · [fix(kotlin): resolve calls to top-level functions in same-package sibling files (#4196)](https://github.com/abhigyanpatwari/GitNexus/pull/4197) in `abhigyanpatwari/GitNexus`
 - **In review** · [fix(relay): keep a refused relay push pending for the sweep](https://github.com/Get-Concord-AI/concord-mcp/pull/427) in `Get-Concord-AI/concord-mcp`
-- **Merged** · [fix(domain): treat every spelling of the repository root as a root claim](https://github.com/Get-Concord-AI/concord-mcp/pull/420) in `Get-Concord-AI/concord-mcp`
 <!-- oss ends -->
 
 Updated daily by a GitHub Action. Reviews and issue work at [sanyamwadhwa.tech/open-source](https://sanyamwadhwa.tech/open-source).
