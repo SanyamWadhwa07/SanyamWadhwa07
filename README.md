@@ -26,7 +26,7 @@ I build AI systems and the engineering that keeps them correct: agent pipelines,
 - **In review** · [Trace only the current turn in multi-turn `ClaudeSDKClient` conversations](https://github.com/mlflow/mlflow/pull/28206) in `mlflow/mlflow`
 - **In review** · [fix(workflow): take unowned work in start_work after its assignment lease ran out](https://github.com/Get-Concord-AI/concord-mcp/pull/430) in `Get-Concord-AI/concord-mcp`
 - **In review** · [fix(kotlin): resolve calls to top-level functions in same-package sibling files (#4196)](https://github.com/abhigyanpatwari/GitNexus/pull/4197) in `abhigyanpatwari/GitNexus`
-- **In review** · [fix(relay): keep a refused relay push pending for the sweep](https://github.com/Get-Concord-AI/concord-mcp/pull/427) in `Get-Concord-AI/concord-mcp`
+- **Merged** · [fix(relay): keep a refused relay push pending for the sweep](https://github.com/Get-Concord-AI/concord-mcp/pull/427) in `Get-Concord-AI/concord-mcp`
 <!-- oss ends -->
 
 Updated daily by a GitHub Action. Reviews and issue work at [sanyamwadhwa.tech/open-source](https://sanyamwadhwa.tech/open-source).
