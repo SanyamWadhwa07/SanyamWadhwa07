@@ -38,3 +38,7 @@ I'm Sanyam, a final year computer engineering student from India. I read the cod
 </a>
 </details>
 <!-- puzzle ends -->
+
+<br>
+
+<p align="center"><b>Think your code has no bugs? <a href="mailto:sanyamwadhwa.in@gmail.com">Send me the repo.</a></b></p>
