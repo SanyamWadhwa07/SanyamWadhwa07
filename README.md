@@ -6,9 +6,9 @@ I build AI systems and the engineering that keeps them correct: agent pipelines,
 
 <a href="https://sanyamwadhwa.tech/open-source">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="rings/narrow-dark.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="rings/wide-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="rings/narrow-dark.svg">
     <source media="(max-width: 600px)" srcset="rings/narrow-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="rings/wide-dark.svg">
     <img src="rings/wide-light.svg" width="100%" alt="A tree trunk seen from above. Each ring is one of my merged open source pull requests, oldest at the centre, coloured by team. Each leaf is a pull request in review.">
   </picture>
 </a>
