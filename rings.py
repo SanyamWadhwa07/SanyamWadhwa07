@@ -1,10 +1,9 @@
-"""Draw the README's tree and write its open source list from prs.json.
+"""Draw the README's tree from prs.json.
 
 Every merged pull request is a ring, oldest at the centre. Every one in review is a leaf.
 """
 import json
 import math
-import re
 from collections import Counter
 from html import escape
 
@@ -120,24 +119,24 @@ def draw(shape, theme_name, merged, review):
 
     if shape == "wide":
         w, h = 1000, 490
-        body = trunk(690, 232, 262, 165, 72, merged, len(review), colours, theme)
+        body = trunk(690, 232, 262, 165, 72, merged, review, colours, theme)
         body += text(8, 92, 40, "Every merged pull", weight=700) + text(8, 138, 40, "request adds a ring.", weight=700)
         body += text(8, 180, 19, f"{plural(len(merged), 'ring')}, {plural(len(projects), 'team')}. Oldest at the centre.", "muted")
         for i, r in enumerate(rows):
             body += row(8, 232 + i * 32, 250, 19, *r)
         end = 232 + len(rows) * 32
         key = f'<path transform="translate(0 {end - 6}) scale(.42)" d="M14 0C20-15 37-17 52 0C37 17 20 15 14 0Z" fill="{theme["leaf"]}"/>'
-        body += key + text(32, end, 19, "In review") + text(250, end, 19, str(len(review)), "muted", anchor="end")
+        body += key + text(32, end, 19, "In review") + text(250, end, 19, str(review), "muted", anchor="end")
     else:
         w, h = 400, 400 + 78 + (len(rows) + 1) * 29
         body = text(6, 34, 27, "Every merged pull", weight=700) + text(6, 66, 27, "request adds a ring.", weight=700)
         body += text(6, 96, 16, f"{plural(len(merged), 'ring')}, {plural(len(projects), 'team')}. Oldest at the centre.", "muted")
-        body += trunk(200, 276, 165, 108, 46, merged, len(review), colours, theme)
+        body += trunk(200, 276, 165, 108, 46, merged, review, colours, theme)
         for i, r in enumerate(rows):
             body += row(6, 478 + i * 29, 394, 17, *r)
         end = 478 + len(rows) * 29
         key = f'<path transform="translate(-2 {end - 6}) scale(.42)" d="M14 0C20-15 37-17 52 0C37 17 20 15 14 0Z" fill="{theme["leaf"]}"/>'
-        body += key + text(30, end, 17, "In review") + text(394, end, 17, str(len(review)), "muted", anchor="end")
+        body += key + text(30, end, 17, "In review") + text(394, end, 17, str(review), "muted", anchor="end")
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="{FONT}">
 <style>
@@ -158,27 +157,14 @@ def draw(shape, theme_name, merged, review):
 """
 
 
-def item(pr):
-    return f"- [{pr['title']}]({pr['url']}) in `{pr['repository']['nameWithOwner']}`"
-
-
 def main():
     prs = json.load(open("prs.json", encoding="utf-8"))
     merged = sorted((pr for pr in prs if pr["state"] == "merged"), key=lambda pr: pr["closedAt"])
-    review = sorted((pr for pr in prs if pr["state"] == "open"), key=lambda pr: pr["createdAt"], reverse=True)
+    review = sum(pr["state"] == "open" for pr in prs)
     for shape in ("wide", "narrow"):
         for theme in THEMES:
             with open(f"rings/{shape}-{theme}.svg", "w", encoding="utf-8", newline="\n") as f:
                 f.write(draw(shape, theme, merged, review))
-
-    items = "\n".join(item(pr) for pr in merged[:-7:-1])
-    if review:
-        links = ", ".join(f"[{name(pr)} #{pr['number']}]({pr['url']})" for pr in review)
-        items += f"\n\nIn review: {links}"
-    readme = open("README.md", encoding="utf-8").read()
-    readme = re.sub(r"(?<=<!-- oss starts -->\n).*?(?=<!-- oss ends -->)", lambda _: items + "\n", readme, flags=re.S)
-    with open("README.md", "w", encoding="utf-8", newline="\n") as f:
-        f.write(readme)
 
 
 main()
