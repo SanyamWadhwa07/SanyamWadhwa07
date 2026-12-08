@@ -24,13 +24,13 @@ jobs:
             > prs.json
           jq -e 'any(.state == "merged")' prs.json
 
-      - name: Redraw the tree and pick today's bug
-        run: python3 rings.py && python3 puzzle.py && rm prs.json
+      - name: Redraw the tree
+        run: python3 rings.py && rm prs.json
 
       - name: Commit if changed
         run: |
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update the tree and today's bug"
+          git commit -am "Update open source tree"
           git push
