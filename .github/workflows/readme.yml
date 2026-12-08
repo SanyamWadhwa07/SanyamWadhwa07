@@ -1,4 +1,4 @@
-name: Update open source list
+name: Update open source tree
 
 on:
   schedule:
@@ -18,32 +18,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh search prs --author SanyamWadhwa07 --limit 100 \
-            --json repository,title,url,state,createdAt \
-            --jq '[.[] | select((.repository.nameWithOwner | test("^(SanyamWadhwa07|ips610|AnshumSingla|MicrosoftStudentChapter)/")) | not) | select(.state != "closed")] | sort_by(.createdAt) | reverse | .[:8][] | "- **\(if .state == "merged" then "Merged" else "In review" end)** · [\(.title)](\(.url)) in `\(.repository.nameWithOwner)`"' \
-            > oss.md
-          test -s oss.md
+          gh search prs --author SanyamWadhwa07 --limit 1000             --json repository,number,title,url,state,createdAt,closedAt             --jq '[.[] | select((.repository.nameWithOwner | test("^(SanyamWadhwa07|ips610|AnshumSingla|MicrosoftStudentChapter)/")) | not) | select(.state != "closed")]'             > prs.json
+          jq -e 'any(.state == "merged")' prs.json
 
-      - name: Write the list into the README
-        run: |
-          python3 - <<'PY'
-          import re
-          readme = open("README.md", encoding="utf-8").read()
-          items = open("oss.md", encoding="utf-8").read().strip()
-          readme = re.sub(
-              r"(<!-- oss starts -->\n).*?(\n<!-- oss ends -->)",
-              lambda m: m.group(1) + items + m.group(2),
-              readme,
-              flags=re.S,
-          )
-          open("README.md", "w", encoding="utf-8").write(readme)
-          PY
-          rm oss.md
+      - name: Redraw the tree and the list
+        run: python3 rings.py && rm prs.json
 
       - name: Commit if changed
         run: |
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update open source list"
+          git commit -am "Update open source tree"
           git push
