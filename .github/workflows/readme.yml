@@ -18,10 +18,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh search prs --author SanyamWadhwa07 --limit 1000             --json repository,number,title,url,state,createdAt,closedAt             --jq '[.[] | select((.repository.nameWithOwner | test("^(SanyamWadhwa07|ips610|AnshumSingla|MicrosoftStudentChapter)/")) | not) | select(.state != "closed")]'             > prs.json
+          gh search prs --author SanyamWadhwa07 --limit 1000             --json repository,state,closedAt             --jq '[.[] | select((.repository.nameWithOwner | test("^(SanyamWadhwa07|ips610|AnshumSingla|MicrosoftStudentChapter)/")) | not) | select(.state != "closed")]'             > prs.json
           jq -e 'any(.state == "merged")' prs.json
 
-      - name: Redraw the tree and the list
+      - name: Redraw the tree
         run: python3 rings.py && rm prs.json
 
       - name: Commit if changed
