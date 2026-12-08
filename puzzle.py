@@ -125,12 +125,11 @@ def draw(kind, shape, theme, puzzle):
     number_at, text_at = (58, 84) if shape == "wide" else (38, 54)
     for i, (line, mark) in enumerate(lines):
         y = head + 22 + i * step
-        group = f'class="{mark}"' if mark else ""
         if mark:
-            out.append(f'<rect {group} x="3" y="{y:.0f}" width="{w - 6}" height="{step}" fill="{t["redbg" if mark == "wrong" else "greenbg"]}"/>')
+            out.append(f'<rect x="3" y="{y:.0f}" width="{w - 6}" height="{step}" fill="{t["redbg" if mark == "wrong" else "greenbg"]}"/>')
         base = y + step * 0.69
         sign = {"wrong": "−", "fixed": "+"}.get(mark, str(i + 1) if kind == "question" else "")
-        out.append(f'<g {group} font-family="{MONO}" font-size="{font}"><text x="{number_at}" y="{base:.0f}" text-anchor="end" fill="{t["red"] if mark == "wrong" else t["green"] if mark else t["dim"]}">{sign}</text>'
+        out.append(f'<g font-family="{MONO}" font-size="{font}"><text x="{number_at}" y="{base:.0f}" text-anchor="end" fill="{t["red"] if mark == "wrong" else t["green"] if mark else t["dim"]}">{sign}</text>'
                    f'<text x="{text_at}" y="{base:.0f}" xml:space="preserve" fill="{t["ink"]}">{paint(line, t)}</text></g>')
     if kind == "question":
         # It wanders over every line, so it gives nothing away.
@@ -149,10 +148,8 @@ def draw(kind, shape, theme, puzzle):
 <style>
 .walk{{animation:walk 22s linear infinite}}
 .leg{{animation:leg .16s linear infinite alternate}}
-.fixed{{animation:show .5s ease-out .5s backwards}}
 @keyframes walk{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}
 @keyframes leg{{from{{translate:-2px 0}}to{{translate:2px 0}}}}
-@keyframes show{{from{{opacity:0}}}}
 .caught .leg{{animation:none}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
