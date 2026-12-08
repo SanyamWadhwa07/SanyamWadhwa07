@@ -1,14 +1,40 @@
-<a href="https://sanyamwadhwa.tech">
+# I build AI systems, then measure where they break.
+
+I'm Sanyam, a final year computer engineering student from India. I read the code behind AI tools, find what is quietly wrong, and fix it. Open to opportunities to collaborate, and to work with a company.
+
+[Portfolio](https://sanyamwadhwa.tech) · [Resume](https://sanyamwadhwa.tech/resume) · [LinkedIn](https://www.linkedin.com/in/sanyamwadhwa07) · [Email](mailto:sanyamwadhwa.in@gmail.com)
+
+<a href="https://sanyamwadhwa.tech/open-source">
   <picture>
-    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="forest/wide-dark.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="forest/narrow-dark.svg">
-    <source media="(max-width: 600px)" srcset="forest/narrow-light.svg">
-    <img src="forest/wide-light.svg" width="100%" alt="A round island of trees with a big tree stump in the middle. One lap around the stump is a year: every day I coded is a tree, and busier days grow bigger ones. Every ring in the stump is one of my merged open source pull requests, and every leaf on it is one in review. A campfire burns at today.">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="rings/wide-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="rings/narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="rings/narrow-light.svg">
+    <img src="rings/wide-light.svg" width="100%" alt="A tree trunk seen from above. Each ring is one of my merged open source pull requests, oldest at the centre, coloured by team. Each leaf is a pull request in review.">
   </picture>
 </a>
 
-<p align="center">
-  <b>Every day I code grows a tree. Every merged pull request adds a ring.</b><br><br>
-  Open to internships from January 2027<br>
-  <a href="https://sanyamwadhwa.tech">Portfolio</a> · <a href="https://sanyamwadhwa.tech/resume">Resume</a> · <a href="https://www.linkedin.com/in/sanyamwadhwa07">LinkedIn</a> · <a href="mailto:sanyamwadhwa.in@gmail.com">Email</a>
-</p>
+<br>
+
+<!-- puzzle starts -->
+<picture>
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="puzzle/question-wide-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="puzzle/question-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="puzzle/question-narrow-light.svg">
+    <img src="puzzle/question-wide-light.svg" width="100%" alt="Can you spot the bug? Works in every demo. Dies on real documents.">
+  </picture>
+
+<sub>A real bug from LanceDB, code shortened. New one every day.</sub>
+
+<details>
+<summary><b>Show me the bug</b></summary>
+<br>
+<a href="https://github.com/lancedb/lancedb/pull/5473">
+  <picture>
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="puzzle/answer-wide-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="puzzle/answer-narrow-dark.svg">
+    <source media="(max-width: 600px)" srcset="puzzle/answer-narrow-light.svg">
+    <img src="puzzle/answer-wide-light.svg" width="100%" alt="The model reads 512 tokens. Nothing cut longer texts down. My fix, merged into lancedb/lancedb #5473.">
+  </picture>
+</a>
+</details>
+<!-- puzzle ends -->
