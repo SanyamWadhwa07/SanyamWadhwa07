@@ -1,4 +1,4 @@
-# I build AI systems, then measure where they break.
+# I build AI systems.
 
 I'm Sanyam, a final year computer engineering student from India. I read the code behind AI tools, find what is quietly wrong, and fix it. Open to opportunities to collaborate, and to work with a company.
 
