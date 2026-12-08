@@ -1,6 +1,6 @@
 # I build AI systems, then measure where they break.
 
-I'm Sanyam, a final year computer engineering student from India. I read the code behind AI tools, find what is quietly wrong, and fix it. Open to 6 month internships from January 2027.
+I'm Sanyam, a final year computer engineering student from India. I read the code behind AI tools, find what is quietly wrong, and fix it. Open to opportunities to collaborate, and to work with a company.
 
 [Portfolio](https://sanyamwadhwa.tech) · [Resume](https://sanyamwadhwa.tech/resume) · [LinkedIn](https://www.linkedin.com/in/sanyamwadhwa07) · [Email](mailto:sanyamwadhwa.in@gmail.com)
 
