@@ -19,7 +19,7 @@ def lit(i, count, seconds=1.6):
 
 
 def onramp(t):
-    return grid(31, 34, 35, 525, 12.55, lambda x, y, i: f'<circle {lit(i // 5, 105)} cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{t["blue"]}"/>')
+    return grid(31, 34, 35, 525, 12.26, lambda x, y, i: f'<circle {lit(i // 5, 105)} cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{t["blue"]}"/>')
 
 
 def duet(t):
@@ -86,7 +86,7 @@ def sapwood(t):
 TILES = {
     "onramp": (onramp, "525 / 525", "Onramp", "planted errors caught"),
     "duet": (duet, "49% → 0", "Duet", "keystrokes lost"),
-    "neospasm": (neospasm, "0.96", "NeoSpasm", "spasm detection AUROC"),
+    "neospasm": (neospasm, "0.96", "NeoSpasm", "AUROC on EEG"),
     "papermind": (papermind, "122 / 122", "PaperMind", "figures recovered"),
     "konta": (konta, "0.47 → 0.77", "KONTA", "NDCG@5, in the browser"),
     "sapwood": (sapwood, "95%", "Sapwood", "right note in the top 5"),
