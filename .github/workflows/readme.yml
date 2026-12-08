@@ -1,4 +1,4 @@
-name: Update open source tree
+name: Update the forest
 
 on:
   schedule:
@@ -24,13 +24,19 @@ jobs:
             > prs.json
           jq -e 'any(.state == "merged")' prs.json
 
-      - name: Redraw the tree
-        run: python3 rings.py && rm prs.json
+      - name: Get the contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql             -f query='{user(login:"SanyamWadhwa07"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'             --jq '.data.user.contributionsCollection.contributionCalendar.weeks' > calendar.json
+
+      - name: Redraw the forest
+        run: python3 forest.py && rm prs.json calendar.json
 
       - name: Commit if changed
         run: |
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update open source tree"
+          git commit -am "Update the forest"
           git push
